@@ -1,0 +1,347 @@
+EVIDENCIA DE RESPUESTAS DE LOS ENDPOINTS - PROYECTO 5 noSQL
+=======================================================
+Base URL usada: http://localhost:3000
+Volcado de las respuestas de la API con el servidor conectado a MongoDB.
+Las capturas de pantalla de Postman/terminal estan en docs/postman-capturas/.
+
+## Arranque del proyecto (health check)
+Comando/endpoint: GET /api/health
+Respuesta:
+{
+  "status": "ok",
+  "project": "Proyecto 5 noSQL Movies API",
+  "database": "mongodb"
+}
+
+## Peliculas iniciales
+Comando/endpoint: GET /api/movies
+Respuesta:
+{
+  "success": true,
+  "count": 6,
+  "data": [
+    {
+      "title": "The Matrix",
+      "director": "Hermanas Wachowski",
+      "year": 1999,
+      "genre": "Acción",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd272"
+    },
+    {
+      "title": "The Matrix Reloaded",
+      "director": "Hermanas Wachowski",
+      "year": 2003,
+      "genre": "Acción",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd273"
+    },
+    {
+      "title": "Buscando a Nemo",
+      "director": "Andrew Stanton",
+      "year": 2003,
+      "genre": "Animación",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd274"
+    },
+    {
+      "title": "Buscando a Dory",
+      "director": "Andrew Stanton",
+      "year": 2016,
+      "genre": "Animación",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd275"
+    },
+    {
+      "title": "Interestelar",
+      "director": "Christopher Nolan",
+      "year": 2014,
+      "genre": "Ciencia ficción",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd276"
+    },
+    {
+      "title": "50 primeras citas",
+      "director": "Peter Segal",
+      "year": 2004,
+      "genre": "Comedia romántica",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd277"
+    }
+  ]
+}
+
+## Cines iniciales
+Comando/endpoint: GET /api/cinemas
+Respuesta:
+{
+  "success": true,
+  "count": 3,
+  "data": [
+    {
+      "name": "Cines Prometeo Las Palmas",
+      "city": "Las Palmas de Gran Canaria",
+      "address": "Avenida Mesa y López 123",
+      "rooms": 8,
+      "movies": [
+        {
+          "title": "The Matrix",
+          "director": "Hermanas Wachowski",
+          "year": 1999,
+          "genre": "Acción",
+          "createdAt": "2026-06-25T11:21:15.045Z",
+          "updatedAt": "2026-06-25T11:21:15.045Z",
+          "id": "6a3d0f2b77a56372a90cd272"
+        },
+        {
+          "title": "Buscando a Dory",
+          "director": "Andrew Stanton",
+          "year": 2016,
+          "genre": "Animación",
+          "createdAt": "2026-06-25T11:21:15.045Z",
+          "updatedAt": "2026-06-25T11:21:15.045Z",
+          "id": "6a3d0f2b77a56372a90cd275"
+        }
+      ],
+      "createdAt": "2026-06-25T11:21:15.051Z",
+      "updatedAt": "2026-06-25T11:21:15.051Z",
+      "id": "6a3d0f2b77a56372a90cd279"
+    },
+    {
+      "name": "Multicines Atlántico",
+      "city": "Las Palmas de Gran Canaria",
+      "address": "Centro Comercial Atlántico",
+      "rooms": 10,
+      "movies": [
+        {
+          "title": "The Matrix Reloaded",
+          "director": "Hermanas Wachowski",
+          "year": 2003,
+          "genre": "Acción",
+          "createdAt": "2026-06-25T11:21:15.045Z",
+          "updatedAt": "2026-06-25T11:21:15.045Z",
+          "id": "6a3d0f2b77a56372a90cd273"
+        },
+        {
+          "title": "Interestelar",
+          "director": "Christopher Nolan",
+          "year": 2014,
+          "genre": "Ciencia ficción",
+          "createdAt": "2026-06-25T11:21:15.045Z",
+          "updatedAt": "2026-06-25T11:21:15.045Z",
+          "id": "6a3d0f2b77a56372a90cd276"
+        }
+      ],
+      "createdAt": "2026-06-25T11:21:15.051Z",
+      "updatedAt": "2026-06-25T11:21:15.051Z",
+      "id": "6a3d0f2b77a56372a90cd27a"
+    },
+    {
+      "name": "Cine Vegueta",
+      "city": "Las Palmas de Gran Canaria",
+      "address": "Calle Triana 45",
+      "rooms": 5,
+      "movies": [
+        {
+          "title": "Buscando a Nemo",
+          "director": "Andrew Stanton",
+          "year": 2003,
+          "genre": "Animación",
+          "createdAt": "2026-06-25T11:21:15.045Z",
+          "updatedAt": "2026-06-25T11:21:15.045Z",
+          "id": "6a3d0f2b77a56372a90cd274"
+        },
+        {
+          "title": "50 primeras citas",
+          "director": "Peter Segal",
+          "year": 2004,
+          "genre": "Comedia romántica",
+          "createdAt": "2026-06-25T11:21:15.045Z",
+          "updatedAt": "2026-06-25T11:21:15.045Z",
+          "id": "6a3d0f2b77a56372a90cd277"
+        }
+      ],
+      "createdAt": "2026-06-25T11:21:15.051Z",
+      "updatedAt": "2026-06-25T11:21:15.051Z",
+      "id": "6a3d0f2b77a56372a90cd27b"
+    }
+  ]
+}
+
+## Buscar peliculas por titulo matrix
+Comando/endpoint: GET /api/movies/title/matrix
+Respuesta:
+{
+  "success": true,
+  "count": 2,
+  "data": [
+    {
+      "title": "The Matrix",
+      "director": "Hermanas Wachowski",
+      "year": 1999,
+      "genre": "Acción",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd272"
+    },
+    {
+      "title": "The Matrix Reloaded",
+      "director": "Hermanas Wachowski",
+      "year": 2003,
+      "genre": "Acción",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd273"
+    }
+  ]
+}
+
+## Buscar peliculas por genero ciencia
+Comando/endpoint: GET /api/movies/genre/ciencia
+Respuesta:
+{
+  "success": true,
+  "count": 1,
+  "data": [
+    {
+      "title": "Interestelar",
+      "director": "Christopher Nolan",
+      "year": 2014,
+      "genre": "Ciencia ficción",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd276"
+    }
+  ]
+}
+
+## Buscar peliculas posteriores a 2010
+Comando/endpoint: GET /api/movies/year/2010
+Respuesta:
+{
+  "success": true,
+  "count": 2,
+  "data": [
+    {
+      "title": "Buscando a Dory",
+      "director": "Andrew Stanton",
+      "year": 2016,
+      "genre": "Animación",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd275"
+    },
+    {
+      "title": "Interestelar",
+      "director": "Christopher Nolan",
+      "year": 2014,
+      "genre": "Ciencia ficción",
+      "createdAt": "2026-06-25T11:21:15.045Z",
+      "updatedAt": "2026-06-25T11:21:15.045Z",
+      "id": "6a3d0f2b77a56372a90cd276"
+    }
+  ]
+}
+
+## Crear pelicula de prueba
+Comando/endpoint: POST /api/movies
+Respuesta:
+{
+  "success": true,
+  "data": {
+    "title": "Prueba Seed",
+    "director": "Equipo QA",
+    "year": 2026,
+    "genre": "Pruebas",
+    "createdAt": "2026-06-25T11:29:41.532Z",
+    "updatedAt": "2026-06-25T11:29:41.532Z",
+    "id": "6a3d11259f778f23671f6f74"
+  }
+}
+
+## Modificar pelicula de prueba
+Comando/endpoint: PUT /api/movies/:id
+Respuesta:
+{
+  "success": true,
+  "data": {
+    "title": "Prueba Seed",
+    "director": "Equipo QA",
+    "year": 2026,
+    "genre": "Pruebas actualizadas",
+    "createdAt": "2026-06-25T11:29:41.532Z",
+    "updatedAt": "2026-06-25T11:29:41.541Z",
+    "id": "6a3d11259f778f23671f6f74"
+  }
+}
+
+## Crear cine de prueba relacionado con pelicula
+Comando/endpoint: POST /api/cinemas
+Respuesta:
+{
+  "success": true,
+  "data": {
+    "name": "Cine QA",
+    "city": "Las Palmas de Gran Canaria",
+    "address": "Calle de prueba 1",
+    "rooms": 2,
+    "movies": [
+      {
+        "title": "Prueba Seed",
+        "director": "Equipo QA",
+        "year": 2026,
+        "genre": "Pruebas actualizadas",
+        "createdAt": "2026-06-25T11:29:41.532Z",
+        "updatedAt": "2026-06-25T11:29:41.541Z",
+        "id": "6a3d11259f778f23671f6f74"
+      }
+    ],
+    "createdAt": "2026-06-25T11:29:41.551Z",
+    "updatedAt": "2026-06-25T11:29:41.551Z",
+    "id": "6a3d11259f778f23671f6f77"
+  }
+}
+
+## Eliminar cine de prueba
+Comando/endpoint: DELETE /api/cinemas/:id
+Respuesta:
+{
+  "success": true,
+  "message": "Cine eliminado correctamente",
+  "data": {
+    "name": "Cine QA",
+    "city": "Las Palmas de Gran Canaria",
+    "address": "Calle de prueba 1",
+    "rooms": 2,
+    "movies": [
+      "6a3d11259f778f23671f6f74"
+    ],
+    "createdAt": "2026-06-25T11:29:41.551Z",
+    "updatedAt": "2026-06-25T11:29:41.551Z",
+    "id": "6a3d11259f778f23671f6f77"
+  }
+}
+
+## Eliminar pelicula de prueba
+Comando/endpoint: DELETE /api/movies/:id
+Respuesta:
+{
+  "success": true,
+  "message": "Película eliminada correctamente",
+  "data": {
+    "title": "Prueba Seed",
+    "director": "Equipo QA",
+    "year": 2026,
+    "genre": "Pruebas actualizadas",
+    "createdAt": "2026-06-25T11:29:41.532Z",
+    "updatedAt": "2026-06-25T11:29:41.541Z",
+    "id": "6a3d11259f778f23671f6f74"
+  }
+}
+

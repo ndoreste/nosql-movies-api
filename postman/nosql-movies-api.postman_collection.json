@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Proyecto 5 noSQL Movies API",
+    "description": "Colección de pruebas para Movies y Cinemas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health - Arranque del proyecto",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Movies - Listar todas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/movies"
+      }
+    },
+    {
+      "name": "Movies - Buscar por id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/movies/{{movieId}}"
+      }
+    },
+    {
+      "name": "Movies - Buscar por título",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/movies/title/matrix"
+      }
+    },
+    {
+      "name": "Movies - Buscar por género",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/movies/genre/ciencia"
+      }
+    },
+    {
+      "name": "Movies - Buscar posteriores a 2010",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/movies/year/2010"
+      }
+    },
+    {
+      "name": "Movies - Crear película",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Matrix\",\n  \"director\": \"Lana Wachowski, Lilly Wachowski\",\n  \"year\": 1999,\n  \"genre\": \"Ciencia ficción\",\n  \"duration\": 136,\n  \"synopsis\": \"Un programador descubre que la realidad es una simulación.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/movies"
+      }
+    },
+    {
+      "name": "Movies - Modificar película",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"year\": 2000,\n  \"genre\": \"Acción / Ciencia ficción\"\n}"
+        },
+        "url": "{{baseUrl}}/api/movies/{{movieId}}"
+      }
+    },
+    {
+      "name": "Movies - Eliminar película",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/movies/{{movieId}}"
+      }
+    },
+    {
+      "name": "Cinemas - Listar todos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/cinemas"
+      }
+    },
+    {
+      "name": "Cinemas - Buscar por id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/cinemas/{{cinemaId}}"
+      }
+    },
+    {
+      "name": "Cinemas - Crear cine",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cines Prometeo\",\n  \"city\": \"Las Palmas de Gran Canaria\",\n  \"address\": \"Avenida de ejemplo 123\",\n  \"rooms\": 8,\n  \"movies\": [\"{{movieId}}\"]\n}"
+        },
+        "url": "{{baseUrl}}/api/cinemas"
+      }
+    },
+    {
+      "name": "Cinemas - Modificar cine",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rooms\": 10\n}"
+        },
+        "url": "{{baseUrl}}/api/cinemas/{{cinemaId}}"
+      }
+    },
+    {
+      "name": "Cinemas - Eliminar cine",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/cinemas/{{cinemaId}}"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "movieId",
+      "value": "ID_DE_UNA_PELICULA"
+    },
+    {
+      "key": "cinemaId",
+      "value": "ID_DE_UN_CINE"
+    }
+  ]
+}
