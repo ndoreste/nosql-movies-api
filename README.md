@@ -137,7 +137,7 @@ Con MongoDB disponible y `MONGODB_URI` configurado, ejecuta:
 npm run seed
 ```
 
-El comando borra los datos anteriores de `Movie` y `Cinema` y carga datos iniciales limpios.
+El comando borra los datos anteriores de `Movie`, `Cinema` y `Series` y carga datos iniciales limpios.
 
 Películas cargadas:
 
@@ -172,7 +172,7 @@ Para probar la API sin base de datos real:
 USE_MEMORY_STORE=true PORT=3000 npm start
 ```
 
-En este modo memoria, la API arranca ya con las mismas películas y cines iniciales. Así, `GET /api/movies` y `GET /api/cinemas` no salen vacíos durante una prueba rápida.
+En este modo memoria, la API arranca ya con las mismas películas, cines y series iniciales. Así, `GET /api/movies`, `GET /api/cinemas` y `GET /api/series` no salen vacíos durante una prueba rápida. Los datos se pierden al detener el proceso.
 
 Verificación en modo memoria:
 
@@ -316,11 +316,9 @@ Body JSON:
 npm test
 ```
 
-También se puede comprobar sintaxis básica con:
+Ejecuta 7 pruebas con Node Test Runner y Supertest sobre el almacenamiento en memoria, por lo que no necesitan MongoDB.
 
-```bash
-npm run lint
-```
+El script `npm run lint` (`node --check src/**/*.js scripts/**/*.js`) tiene limitaciones: en Windows (cmd/PowerShell) el patrón no se expande y el comando falla, y en shells POSIX `node --check` solo valida el primer fichero recibido. No debe tomarse como un linter completo.
 
 ## Pruebas con Postman, Insomnia o curl
 
@@ -364,7 +362,30 @@ El proyecto incluye middleware centralizado en:
 src/middleware/errorHandler.js
 ```
 
-Se controlan errores de validación, recursos no encontrados y errores internos.
+Se controlan errores de validación, recursos no encontrados y errores internos. Los errores `ValidationError` y `CastError` (id con formato no válido en MongoDB) devuelven `400`, las rutas o recursos inexistentes `404` y el resto `500`.
+
+## Seguridad
+
+Proyecto académico pensado para ejecutarse en local. Estado actual, revisado sobre el código:
+
+Lo que existe:
+
+- **Configuración por entorno**: `MONGODB_URI` y `PORT` se leen de `.env` con `dotenv`. `.env` está en `.gitignore` y el repositorio solo incluye `.env.example` con una URI local sin credenciales.
+- **Validación de datos con Mongoose**: campos obligatorios, `min` en `year`, `rooms`, `duration` y `seasons`, y `runValidators: true` en las actualizaciones. Los campos que no están en el esquema se descartan (modo `strict` por defecto de Mongoose).
+- **Filtros construidos en el servidor**: las búsquedas por título, género y año montan el filtro en el controlador a partir de parámetros de ruta (siempre cadenas), no a partir de objetos enviados por el cliente.
+- **Validación del año**: `/api/movies/year/:year` rechaza valores no enteros con `400`.
+- **Errores centralizados** con respuesta JSON uniforme (`success`, `error`, `message`).
+- **Dependencias**: `npm audit` sin vulnerabilidades conocidas tras aplicar `npm audit fix` (septiembre de 2026).
+
+Mejoras pendientes:
+
+- **Sin autenticación ni autorización**: cualquier cliente puede crear, modificar y borrar películas, cines y series.
+- **CORS abierto**: `cors()` sin opciones permite peticiones desde cualquier origen (`Access-Control-Allow-Origin: *`).
+- **Sin limitación de peticiones** (rate limiting) ni cabeceras de seguridad HTTP (por ejemplo, `helmet`).
+- **Expresiones regulares con entrada del usuario**: `/title/:title` y `/genre/:genre` usan el parámetro directamente como `$regex` sin escaparlo. Un patrón mal formado como `(` provoca un `500` y patrones costosos pueden degradar el rendimiento (ReDoS).
+- **Mensajes de error internos expuestos**: para errores `500` se devuelve `error.message` tal cual (por ejemplo, el mensaje del motor de expresiones regulares o del driver de MongoDB).
+- **Validación de entrada limitada en modo memoria**: solo comprueba campos obligatorios al crear; no valida tipos ni rangos, y `PUT` no revalida.
+- **MongoDB en Docker Compose sin autenticación** y con el puerto `27017` publicado en todas las interfaces del host. Adecuado solo para desarrollo local.
 
 
 ## Corrección aplicada: búsquedas con consultas MongoDB
@@ -404,3 +425,7 @@ curl -X POST http://localhost:3000/api/series \
     "platform": "Netflix"
   }'
 ```
+
+## Licencia
+
+Distribuido bajo licencia MIT. Consulta el fichero [LICENSE](LICENSE).
