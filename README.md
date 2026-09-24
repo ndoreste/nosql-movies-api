@@ -316,7 +316,7 @@ Body JSON:
 npm test
 ```
 
-Ejecuta 7 pruebas con Node Test Runner y Supertest sobre el almacenamiento en memoria, por lo que no necesitan MongoDB.
+Ejecuta 8 pruebas con Node Test Runner y Supertest sobre el almacenamiento en memoria, por lo que no necesitan MongoDB.
 
 El script `npm run lint` (`node --check src/**/*.js scripts/**/*.js`) tiene limitaciones: en Windows (cmd/PowerShell) el patrón no se expande y el comando falla, y en shells POSIX `node --check` solo valida el primer fichero recibido. No debe tomarse como un linter completo.
 
@@ -374,6 +374,7 @@ Lo que existe:
 - **Validación de datos con Mongoose**: campos obligatorios, `min` en `year`, `rooms`, `duration` y `seasons`, y `runValidators: true` en las actualizaciones. Los campos que no están en el esquema se descartan (modo `strict` por defecto de Mongoose).
 - **Filtros construidos en el servidor**: las búsquedas por título, género y año montan el filtro en el controlador a partir de parámetros de ruta (siempre cadenas), no a partir de objetos enviados por el cliente.
 - **Validación del año**: `/api/movies/year/:year` rechaza valores no enteros con `400`.
+- **Búsquedas por texto literal**: `/title/:title` y `/genre/:genre` escapan los metacaracteres antes de construir el `$regex` y rechazan con `400` búsquedas de más de 100 caracteres. Una entrada como `(` o `(a+)+$` se busca como texto: ni provoca un `500` ni abre la puerta a ReDoS (cubierto por un test).
 - **Errores centralizados** con respuesta JSON uniforme (`success`, `error`, `message`).
 - **Dependencias**: `npm audit` sin vulnerabilidades conocidas tras aplicar `npm audit fix` (septiembre de 2026).
 
@@ -382,8 +383,7 @@ Mejoras pendientes:
 - **Sin autenticación ni autorización**: cualquier cliente puede crear, modificar y borrar películas, cines y series.
 - **CORS abierto**: `cors()` sin opciones permite peticiones desde cualquier origen (`Access-Control-Allow-Origin: *`).
 - **Sin limitación de peticiones** (rate limiting) ni cabeceras de seguridad HTTP (por ejemplo, `helmet`).
-- **Expresiones regulares con entrada del usuario**: `/title/:title` y `/genre/:genre` usan el parámetro directamente como `$regex` sin escaparlo. Un patrón mal formado como `(` provoca un `500` y patrones costosos pueden degradar el rendimiento (ReDoS).
-- **Mensajes de error internos expuestos**: para errores `500` se devuelve `error.message` tal cual (por ejemplo, el mensaje del motor de expresiones regulares o del driver de MongoDB).
+- **Mensajes de error internos expuestos**: para errores `500` se devuelve `error.message` tal cual (por ejemplo, el mensaje del driver de MongoDB).
 - **Validación de entrada limitada en modo memoria**: solo comprueba campos obligatorios al crear; no valida tipos ni rangos, y `PUT` no revalida.
 - **MongoDB en Docker Compose sin autenticación** y con el puerto `27017` publicado en todas las interfaces del host. Adecuado solo para desarrollo local.
 
@@ -393,6 +393,7 @@ Mejoras pendientes:
 Las búsquedas de películas por título, género y año ya no traen todos los documentos para filtrarlos después en JavaScript. Ahora llaman al repositorio con filtros equivalentes a consultas nativas de MongoDB:
 
 ```js
+// title y genre pasan antes por literalPattern(), que escapa los metacaracteres
 await store.movies.find({ title: { $regex: title, $options: 'i' } });
 await store.movies.find({ genre: { $regex: genre, $options: 'i' } });
 await store.movies.find({ year: { $gt: year } });

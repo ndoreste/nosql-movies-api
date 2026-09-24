@@ -5,6 +5,19 @@ function notFound(id) {
   return error;
 }
 
+const MAX_SEARCH_LENGTH = 100;
+
+// La búsqueda es por texto literal: se escapan los metacaracteres para que la
+// entrada no se interprete como expresión regular (evita errores 500 y ReDoS).
+function literalPattern(value) {
+  if (value.length > MAX_SEARCH_LENGTH) {
+    const error = new Error(`La búsqueda no puede superar ${MAX_SEARCH_LENGTH} caracteres`);
+    error.name = 'ValidationError';
+    throw error;
+  }
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export function createMovieController(store) {
   return {
     async getMovies(_req, res, next) {
@@ -28,7 +41,7 @@ export function createMovieController(store) {
 
     async getMoviesByTitle(req, res, next) {
       try {
-        const title = req.params.title;
+        const title = literalPattern(req.params.title);
         const movies = await store.movies.find({ title: { $regex: title, $options: 'i' } });
         res.json({ success: true, count: movies.length, data: movies });
       } catch (error) {
@@ -38,7 +51,7 @@ export function createMovieController(store) {
 
     async getMoviesByGenre(req, res, next) {
       try {
-        const genre = req.params.genre;
+        const genre = literalPattern(req.params.genre);
         const movies = await store.movies.find({ genre: { $regex: genre, $options: 'i' } });
         res.json({ success: true, count: movies.length, data: movies });
       } catch (error) {

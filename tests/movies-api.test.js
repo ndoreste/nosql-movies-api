@@ -206,3 +206,24 @@ test('Controla errores de validación y recursos no encontrados', async () => {
 
   assert.equal(missing.body.error, 'NotFoundError');
 });
+
+test('La búsqueda por título y género trata la entrada como texto literal, no como expresión regular', async () => {
+  const app = buildTestApp();
+
+  await request(app)
+    .post('/api/movies')
+    .send({ title: 'Matrix (1999)', director: 'Lana Wachowski, Lilly Wachowski', year: 1999, genre: 'Ciencia ficción' })
+    .expect(201);
+
+  const parenthesis = await request(app).get('/api/movies/title/' + encodeURIComponent('(')).expect(200);
+  assert.equal(parenthesis.body.count, 1);
+
+  const dot = await request(app).get('/api/movies/title/' + encodeURIComponent('.*')).expect(200);
+  assert.equal(dot.body.count, 0);
+
+  const redos = await request(app).get('/api/movies/genre/' + encodeURIComponent('(a+)+$')).expect(200);
+  assert.equal(redos.body.count, 0);
+
+  const tooLong = await request(app).get('/api/movies/title/' + 'a'.repeat(101)).expect(400);
+  assert.equal(tooLong.body.error, 'ValidationError');
+});
